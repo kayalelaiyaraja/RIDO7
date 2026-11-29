@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIDO TAXI | Taxi Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="brand-logo">R</span>
+            <span>RIDO <b>TAXI</b></span>
+        </div>
+
+        <p class="side-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#drivers" class="nav-link" data-page="drivers">♙ Drivers</a>
+            <a href="#vehicles" class="nav-link" data-page="vehicles">▣ Vehicles</a>
+            <a href="#bookings" class="nav-link" data-page="bookings">▤ Bookings</a>
+            <a href="#allocation" class="nav-link" data-page="allocation">⇄ Allocation</a>
+            <a href="#history" class="nav-link" data-page="history">◷ Trip History</a>
+            <a href="#reports" class="nav-link" data-page="reports">▥ Reports</a>
+        </nav>
+
+        <div class="help-box">
+            <span>✦</span>
+            <h4>Need assistance?</h4>
+            <p>Manage your rides with ease.</p>
+        </div>
+
+        <div class="sidebar-footer">RIDO TAXI MANAGEMENT</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuToggle">☰</button>
+
+            <div>
+                <small>RIDO TAXI MANAGEMENT</small>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <span class="online-dot"></span>
+                <span>System Online</span>
+                <div class="avatar">R</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active-page" id="dashboard">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <small>YOUR JOURNEY, OUR PRIORITY</small>
+                    <h2>Every ride begins<br>with <span>RIDO.</span></h2>
+                    <p>Smart bookings. Reliable drivers. Comfortable journeys.</p>
+                    <a href="#bookings" class="btn btn-tan">＋ Create New Booking</a>
+                </div>
+                <div class="hero-decoration">R</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Drivers</p>
+                    <h2 id="statDrivers">0</h2>
+                    <small>Registered drivers</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Vehicles</p>
+                    <h2 id="statVehicles">0</h2>
+                    <small>Registered vehicles</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Bookings</p>
+                    <h2 id="statBookings">0</h2>
+                    <small>Customer bookings</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed Trips</p>
+                    <h2 id="statCompleted">0</h2>
+                    <small>Successfully completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Revenue</p>
+                    <h2 id="statRevenue">₹0</h2>
+                    <small>Completed trip revenue</small>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Bookings</h2>
+                        <p>Latest customer trip details</p>
+                    </div>
+                    <a href="#history" class="text-link">View All →</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Destination</th>
+                                <th>Vehicle</th>
+                                <th>Fare</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentBookings"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRIVERS -->
+        <section class="page" id="drivers">
+
+            <div class="section-title">
+                <small>TEAM MANAGEMENT</small>
+                <h2>Driver Details</h2>
+                <p>Register and manage your taxi drivers.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Register Driver</h3>
+
+                <form id="driverForm" class="form-grid">
+                    <label>
+                        Driver Name
+                        <input type="text" id="driverName" required placeholder="Enter full name">
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input type="tel" id="driverPhone" required maxlength="10"
+                        pattern="[0-9]{10}" placeholder="10-digit phone number">
+                    </label>
+
+                    <label>
+                        Driving Licence Number
+                        <input type="text" id="driverLicense" required placeholder="Enter licence number">
+                    </label>
+
+                    <label>
+                        Availability
+                        <select id="driverAvailability">
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-tan">＋ Register Driver</button>
+                        <button type="reset" class="btn btn-outline">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Registered Drivers</h3>
+                    <span id="driverCount">0 drivers</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Driver ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Licence</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driverTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VEHICLES -->
+        <section class="page" id="vehicles">
+
+            <div class="section-title">
+                <small>FLEET MANAGEMENT</small>
+                <h2>Vehicle Details</h2>
+                <p>Register and manage your vehicles.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Add Vehicle</h3>
+
+                <form id="vehicleForm" class="form-grid">
+                    <label>
+                        Vehicle Model
+                        <input type="text" id="vehicleModel" required placeholder="e.g. Swift Dzire">
+                    </label>
+
+                    <label>
+                        Vehicle Number
+                        <input type="text" id="vehicleNumber" required placeholder="TN 37 AB 1234">
+                    </label>
+
+                    <label>
+                        Vehicle Category
+                        <select id="vehicleCategory">
+                            <option>Mini</option>
+                            <option>Sedan</option>
+                            <option>SUV</option>
+                            <option>Luxury</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Rate per KM (₹)
+                        <input type="number" id="vehicleRate" min="0.01" step="0.01"
+                        required placeholder="Enter rate">
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-tan">＋ Add Vehicle</button>
+                        <button type="reset" class="btn btn-outline">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Registered Vehicles</h3>
+                    <span id="vehicleCount">0 vehicles</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vehicle ID</th>
+                                <th>Model</th>
+                                <th>Number</th>
+                                <th>Category</th>
+                                <th>Rate / KM</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicleTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMER BOOKING -->
+        <section class="page" id="bookings">
+
+            <div class="section-title">
+                <small>RIDE RESERVATION</small>
+                <h2>Customer Booking</h2>
+                <p>Create bookings and calculate trip fares.</p>
+            </div>
+
+            <div class="panel">
+
+                <form id="bookingForm">
+
+                    <h3 class="form-subtitle">Customer Information</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Customer Name
+                            <input type="text" id="customerName" required placeholder="Customer name">
+                        </label>
+
+                        <label>
+                            Phone Number
+                            <input type="tel" id="customerPhone" required maxlength="10"
+                            pattern="[0-9]{10}" placeholder="10-digit phone number">
+                        </label>
+                    </div>
+
+                    <h3 class="form-subtitle">Journey Details</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            From Destination
+                            <div class="autocomplete-host" id="pickupAutocompleteHost"></div>
+                            <input type="hidden" id="pickup" required>
+                        </label>
+
+                        <label>
+                            To Destination
+                            <div class="autocomplete-host" id="destinationAutocompleteHost"></div>
+                            <input type="hidden" id="destination" required>
+                        </label>
+                    </div>
+
+                    <div class="distance-box">
+                        <small>GOOGLE MAPS ROUTE DISTANCE</small>
+                        <h3>Distance Calculator</h3>
+
+                        <p>
+                            Search and select your pickup and destination
+                            using Google Maps, then calculate the driving distance.
+                        </p>
+
+                        <button type="button" class="btn btn-outline" id="calculateDistance">
+                            Calculate Road Distance
+                        </button>
+
+                        <p id="distanceStatus" class="status-message">
+                            Select both destinations from Google Maps suggestions.
+                        </p>
+
+                        <label>
+                            Distance (KM)
+                            <input type="number" id="distance" min="0.1" step="0.1"
+                            required placeholder="Enter distance manually">
+                        </label>
+
+                        <div id="routeMap" class="route-map"></div>
+                    </div>
+
+                    <h3 class="form-subtitle">Driver & Vehicle Allocation</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Select Driver
+                            <select id="bookingDriver" required>
+                                <option value="">Select registered driver</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Select Vehicle
+                            <select id="bookingVehicle" required>
+                                <option value="">Select registered vehicle</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Additional Charges (₹)
+                            <input type="number" id="extraCharge" min="0" value="0">
+                        </label>
+
+                        <label>
+                            Booking Date
+                            <input type="date" id="bookingDate" required>
+                        </label>
+                    </div>
+
+                    <div class="fare-box">
+                        <div>
+                            <small>ESTIMATED TOTAL FARE</small>
+                            <h2 id="fareDisplay">₹0.00</h2>
+                            <p id="fareBreakdown">Distance × vehicle rate + additional charges</p>
+                        </div>
+
+                        <button type="button" class="btn btn-outline" id="calculateFare">
+                            Calculate Fare
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-tan">Confirm Booking</button>
+                        <button type="reset" class="btn btn-outline">Clear Form</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- ALLOCATION -->
+        <section class="page" id="allocation">
+
+            <div class="section-title">
+                <small>TRIP ASSIGNMENT</small>
+                <h2>Driver & Vehicle Allocation</h2>
+                <p>View assigned drivers and vehicles.</p>
+            </div>
+
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Route</th>
+                            <th>Driver</th>
+                            <th>Vehicle</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allocationTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TRIP HISTORY -->
+        <section class="page" id="history">
+
+            <div class="section-title">
+                <small>BOOKING RECORDS</small>
+                <h2>Trip History</h2>
+                <p>Manage completed and cancelled trips.</p>
+            </div>
+
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Route</th>
+                            <th>KM</th>
+                            <th>Driver</th>
+                            <th>Vehicle</th>
+                            <th>Fare</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+
+            <div class="section-title">
+                <small>PERFORMANCE OVERVIEW</small>
+                <h2>Driver Reports</h2>
+                <p>Driver-wise trip and revenue summaries.</p>
+            </div>
+
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Driver</th>
+                            <th>Total Trips</th>
+                            <th>Completed</th>
+                            <th>Cancelled</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 RIDO TAXI. All rights reserved.</span>
+            <span>Designed for smoother journeys.</span>
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
